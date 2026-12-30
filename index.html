@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<link rel="icon" href="data:," />
+<title>Cotton — Premium T-Shirts</title>
+<meta name="description" content="COTTON — a premium T-shirt storefront where the product fills the screen. Full-screen slider, colours, sizes, front / rear / on-model / fabric views, collection, search and a working bag." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+<header>
+  <button class="wordmark" id="homeBtn" aria-label="Cotton home">Cotton</button>
+  <nav class="main" aria-label="Primary">
+    <button data-open-gallery="all">Collection</button>
+    <button data-open-gallery="essentials">Essentials</button>
+    <button data-open-gallery="heavyweight">Heavyweight</button>
+    <button id="sizeGuideNav">Size Guide</button>
+  </nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="searchBtn" aria-label="Search">
+      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+    </button>
+    <button class="icon-btn" id="favBtn" aria-label="Favorites">
+      <svg viewBox="0 0 24 24"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5 5 7.5 5c1.8 0 3.5 1 4.5 2.6C13 6 14.7 5 16.5 5 19 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z"/></svg>
+      <span class="badge" id="favBadge" hidden>0</span>
+    </button>
+    <button class="icon-btn" id="bagBtn" aria-label="Shopping bag">
+      <svg viewBox="0 0 24 24"><path d="M5 8h14l-1.2 12H6.2L5 8z"/><path d="M8.5 10V6.5a3.5 3.5 0 0 1 7 0V10"/></svg>
+      <span class="badge" id="bagBadge" hidden>0</span>
+    </button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <section class="panel left" id="infoPanel" aria-live="polite">
+    <p class="kicker" id="pKicker"></p>
+    <h1 id="pName"></h1>
+    <p class="desc" id="pDesc"></p>
+    <div class="price-row"><span class="price" id="pPrice"></span><span class="price-note">USD · duties included</span></div>
+    <dl class="specs">
+      <div><dt>Fabric</dt><dd id="pFabric"></dd></div>
+      <div><dt>Fit</dt><dd id="pFit"></dd></div>
+      <div><dt>Weight</dt><dd id="pWeight"></dd></div>
+    </dl>
+    <div class="fav-line">
+      <button class="fav-btn" id="favToggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5C6 16.5 3 13.3 3 9.6 3 6.9 5 5 7.5 5c1.8 0 3.5 1 4.5 2.6C13 6 14.7 5 16.5 5 19 5 21 6.9 21 9.6c0 3.7-3 6.9-9 10.9z"/></svg>
+        <span id="favToggleText">Add to favorites</span>
+      </button>
+    </div>
+  </section>
+
+  <section class="garment-wrap" id="garmentWrap">
+    <span class="ghost-num" id="ghostNum"></span>
+    <img class="garment" id="garmentImg" alt="" />
+    <button class="arrow prev" id="prevBtn" aria-label="Previous product"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+    <button class="arrow next" id="nextBtn" aria-label="Next product"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button>
+  </section>
+
+  <section class="panel right" id="controlPanel">
+    <div class="ctl-label"><span>Colour</span><b id="colorName"></b></div>
+    <div class="swatches" id="swatches" role="radiogroup" aria-label="Colour"></div>
+    <div class="ctl-label"><span>Size</span><button id="sizeGuideBtn" type="button">Size guide</button></div>
+    <div class="sizes" id="sizes" role="radiogroup" aria-label="Size"></div>
+    <p class="avail" id="avail"><span class="dot"></span><span id="availText"></span></p>
+    <button class="add" id="addBtn">Add to Bag</button>
+    <p class="ship-note">Free shipping over $150 · 60-day returns</p>
+  </section>
+</main>
+
+<footer class="bottombar">
+  <span class="counter"><b id="counterNow">01</b> / 09</span>
+  <div class="views" role="tablist" aria-label="Product view" id="views">
+    <button role="tab" data-view="front" aria-selected="true">Front</button>
+    <button role="tab" data-view="rear" aria-selected="false">Rear</button>
+    <button role="tab" data-view="side" aria-selected="false">Side</button>
+    <button role="tab" data-view="model" aria-selected="false">On Model</button>
+    <button role="tab" data-view="macro" aria-selected="false">Fabric</button>
+  </div>
+  <div class="dots" id="dots" aria-label="Products"></div>
+</footer>
+
+<!-- collection / favorites -->
+<section class="sheet" id="gallerySheet" aria-hidden="true" aria-label="Collection">
+  <div class="sheet-head"><h2 id="galleryTitle">The Collection</h2>
+    <button class="close-btn" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body">
+    <div class="filters" id="galleryFilters">
+      <button class="chip" data-filter="all" aria-pressed="true">All Nine</button>
+      <button class="chip" data-filter="essentials" aria-pressed="false">Essentials</button>
+      <button class="chip" data-filter="heavyweight" aria-pressed="false">Heavyweight</button>
+      <button class="chip" data-filter="relaxed" aria-pressed="false">Relaxed</button>
+      <button class="chip" data-filter="vintage" aria-pressed="false">Vintage</button>
+      <button class="chip" data-filter="favorites" aria-pressed="false">Favorites</button>
+      <select id="sortSel" aria-label="Sort products">
+        <option value="featured">Featured</option>
+        <option value="low">Price · Low to High</option>
+        <option value="high">Price · High to Low</option>
+        <option value="name">Name A–Z</option>
+      </select>
+    </div>
+    <div class="grid" id="galleryGrid"></div>
+    <div class="empty" id="galleryEmpty" hidden><b>Nothing here yet</b><span id="galleryEmptyText">Tap the heart on any T-shirt to keep it here.</span></div>
+  </div>
+</section>
+
+<!-- search -->
+<section class="sheet" id="searchSheet" aria-hidden="true" aria-label="Search">
+  <div class="sheet-head"><h2>Search</h2><button class="close-btn" data-close aria-label="Close">✕</button></div>
+  <div class="sheet-body">
+    <input class="search-input" id="searchInput" type="search" placeholder="Search T-shirts, colours, fits…" autocomplete="off" />
+    <p class="search-hint" id="searchHint">Nine styles · try “boxy”, “sage” or “stripe”</p>
+    <div class="grid" id="searchGrid"></div>
+    <div class="empty" id="searchEmpty" hidden><b>No matches</b>Try a colour, a fit, or “cotton”.</div>
+  </div>
+</section>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- bag -->
+<aside class="drawer" id="bagDrawer" aria-hidden="true" aria-label="Shopping bag">
+  <div class="sheet-head"><h2 id="bagTitle">Your Bag</h2><button class="close-btn" data-close aria-label="Close bag">✕</button></div>
+  <div class="drawer-body" id="bagBody"></div>
+  <div class="drawer-foot" id="bagFoot" hidden>
+    <div class="free-ship" id="freeShip"></div>
+    <div class="totals" id="totals"></div>
+    <button class="add" id="checkoutBtn" style="margin-top:18px">Checkout</button>
+    <p class="ship-note">Secure checkout · 60-day returns</p>
+  </div>
+</aside>
+
+<!-- size guide -->
+<div class="modal" id="sizeModal" aria-hidden="true" role="dialog" aria-label="Size guide">
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Size Guide</h2>
+      <button class="close-btn" data-close aria-label="Close size guide">✕</button>
+    </div>
+    <p class="sub">Measured flat, in <span id="unitWord">inches</span>. Between sizes? Size up for the Cotton drape — every style is pre-shrunk and true to size after washing.</p>
+    <div style="margin-bottom:18px"><span class="unit-toggle">
+      <button id="unitIn" aria-pressed="true">Inches</button><button id="unitCm" aria-pressed="false">Centimetres</button>
+    </span></div>
+    <table id="sizeTable">
+      <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Sleeve</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="sub" style="margin:18px 0 0">Model wears size M. Oversized and boxy styles are cut generously — take your usual size.</p>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
